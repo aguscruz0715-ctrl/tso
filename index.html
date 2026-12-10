@@ -6,69 +6,104 @@
 <meta name="robots" content="noindex">
 <title>Recuperación TSO – Unidades 2 y 3</title>
 <style>
-:root{--bg:#f5f7fa;--card:#fff;--tx:#1d2733;--mut:#5a6878;--bd:#d7dee7;--ac:#1f5fbf}
-@media(prefers-color-scheme:dark){:root{--bg:#12171e;--card:#1b232d;--tx:#e9eef4;--mut:#a3b0be;--bd:#313d4b;--ac:#7fb0ff}}
+:root{--bg:#f5f7fa;--card:#fff;--tx:#1d2733;--mut:#5a6878;--bd:#d7dee7;--ac:#1f5fbf;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#12171e;--card:#1b232d;--tx:#e9eef4;--mut:#a3b0be;--bd:#313d4b;--ac:#7fb0ff;--on:#10161d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+main{max-width:900px;margin:0 auto;padding:28px 16px 60px}
 h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}
 h2{font-size:1.25rem;margin:38px 0 12px}
 p{margin:0;color:var(--mut)}
 details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;overflow:hidden}
 summary{cursor:pointer;padding:15px 16px;font-weight:600}
-summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
 summary span{display:block;font-weight:400;font-size:.9rem;color:var(--mut)}
-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-.doc iframe{aspect-ratio:auto;height:75vh;background:#fff}
-.alt{padding:12px 16px;font-size:.95rem}
-.alt a{display:inline-block;margin-left:6px;padding:8px 14px;border:1px solid var(--ac);border-radius:8px;text-decoration:none;font-weight:600}
-a{color:var(--ac)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+audio{display:block;width:calc(100% - 32px);margin:0 16px 16px}
+iframe{display:block;width:100%;height:80vh;border:0;background:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.fila a,.fila button{font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.2;padding:10px 14px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ac);text-decoration:none;cursor:pointer}
+.fila button[aria-pressed=true]{background:var(--ac);color:var(--on)}
 </style>
 </head>
 <body>
 <main>
 <h1>Recuperación de Taller de Sistemas Operativos</h1>
-<p>Unidades 2 y 3. Toca un título para ver el video o el documento aquí mismo.</p>
+<p>Jorge Agustino Cruz. Unidades 2 y 3. Toca un título para abrirlo aquí mismo.</p>
 <div id="lista"></div>
 <noscript><p>Activa JavaScript para ver los archivos.</p></noscript>
 </main>
 <script>
-// Cada archivo: [título, descripción, id del archivo en Drive, tipo]
+// Video: [título, "video", nombre base, número de partes]. Los demás: [título, tipo, archivo].
 const secciones = [
-  ["Exámenes", [
-    ["Exámenes de recuperación U2 y U3", "Video", "1iqZUCVHA5AS8KoMDM-6CyUxhgrdd1u5t"]
+  ["Examen", [
+    ["Audio del examen, Unidades 2 y 3", "audio", "archivos/Examen_TSO_JAC.m4a"]
   ]],
   ["Unidad 2: Windows Server", [
-    ["Instalación de Windows Server", "Video", "1cp_U6ZePY9PNOvEoMN7wxsoi_SOAekqk"],
-    ["Active Directory, parte 1", "Video", "1HrBckG-3thla-DisarlwcRB5s99U4uWE"],
-    ["Active Directory, parte 2", "Video", "1nQQfMDKMEDjdA1m5aMbJN7ffOktIedm-"],
-    ["Directivas de grupo", "Video", "1fgi22BMDqTsjrXwpl62Jz_gfbi608JdR"],
-    ["Investigación de la Unidad 2", "Documento", "1SPUgfZdgDOdsyHLBZDtI6q5fDMGC3EWg"],
-    ["Resumen de la Unidad 2", "Presentación", "1SMWtOK3jeMxS0302ncAzoKOKFmFWS1cb"]
+    ["Investigación de la Unidad 2", "word", "archivos/Investigacion_U2_TSO_JAC.docx"],
+    ["Resumen de la Unidad 2", "powerpoint", "archivos/Resumen_U2_TSO_JAC.pptx"],
+    ["Instalación de Windows Server", "video", "video1_windows_server/u2_windows_server", 4],
+    ["Active Directory, parte 1", "video", "video2_active_directory_1/u2_active_directory_1", 4],
+    ["Active Directory, parte 2", "video", "video3_active_directory_2/u2_active_directory_2", 4],
+    ["Directivas de grupo", "video", "video4_directivas/u2_directivas", 3]
   ]],
   ["Unidad 3: Software libre", [
-    ["Instalación de MX Linux", "Video", "1sQc-tkv5E-nbujtVA2VV88yGk2OxTJDx"],
-    ["Instalación de XAMPP", "Video", "1bTgmjjoaJ6Qwh7UOGIOjVq_E2zcdbY_o"],
-    ["Página web en el servidor", "Video", "1Dp47Mb_fYo67f3Xv8ca--V5elvsPv_tg"],
-    ["Investigación de la Unidad 3", "Documento", "1ifLs1T7WeQl0Ag85ucRKvBH8BCX8z8i8"]
+    ["Investigación de la Unidad 3", "word", "archivos/Investigacion_U3_TSO_JAC.docx"],
+    ["Instalación de MX Linux", "video", "video5_mx_linux/u3_mx_linux", 3],
+    ["Instalación de XAMPP", "video", "video6_xampp/u3_xampp", 2],
+    ["Página web en el servidor", "video", "video7_pagina_web/u3_pagina_web", 1]
   ]]
 ];
+const nombres = {audio: "Audio", video: "Video", word: "Documento de Word", powerpoint: "Presentación de PowerPoint"};
+const enCelular = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+
+function documento(caja, titulo, tipo, archivo) {
+  const url = new URL(archivo, location.href).href;
+  const app = tipo === "word" ? "Word" : "PowerPoint";
+  const visor = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(url);
+  const abrir = enCelular ? "" : `<a href="ms-${tipo}:ofv|u|${url}">Abrir en ${app}</a>`;
+  caja.innerHTML = `<div class="fila">${abrir}<a href="${url}" download>Descargar archivo de ${app}</a></div>
+    <iframe src="${visor}" title="${titulo}" allowfullscreen></iframe>`;
+}
+
+function video(caja, titulo, base, partes) {
+  caja.innerHTML = `<video controls playsinline preload="metadata" aria-label="${titulo}"></video><div class="fila"></div>`;
+  const v = caja.querySelector("video"), fila = caja.querySelector(".fila");
+  let actual = 1;
+  const poner = (n, seguir) => {
+    actual = n;
+    v.src = base + "_" + n + ".mp4";
+    [...fila.children].forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === n));
+    if (seguir) v.play().catch(() => {});
+  };
+  if (partes === 1) fila.remove();
+  else for (let n = 1; n <= partes; n++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Parte " + n;
+    b.onclick = () => poner(n, true);
+    fila.append(b);
+  }
+  // Al terminar una parte sigue sola la siguiente.
+  v.addEventListener("ended", () => { if (actual < partes) poner(actual + 1, true); });
+  poner(1, false);
+}
+
 const lista = document.getElementById("lista");
 for (const [nombre, archivos] of secciones) {
   const h = document.createElement("h2");
   h.textContent = nombre;
   lista.append(h);
-  for (const [titulo, tipo, id] of archivos) {
-    const url = "https://drive.google.com/file/d/" + id + "/preview";
+  for (const [titulo, tipo, archivo, partes] of archivos) {
     const d = document.createElement("details");
-    if (tipo !== "Video") d.className = "doc";
-    d.innerHTML = `<summary>${titulo}<span>${tipo}</span></summary><div></div>`;
-    // El reproductor se carga al abrir y se quita al cerrar, para que no siga sonando.
+    d.innerHTML = `<summary>${titulo}<span>${nombres[tipo]}</span></summary><div></div>`;
+    const caja = d.lastElementChild;
+    // Se carga al abrir y se quita al cerrar, para que no siga sonando.
     d.addEventListener("toggle", () => {
-      d.lastElementChild.innerHTML = d.open
-        ? `<iframe src="${url}" title="${titulo}" allow="autoplay; fullscreen" allowfullscreen></iframe>
-           <p class="alt">¿No carga o sale un error? <a href="${url}" target="_blank" rel="noopener">Ábrelo en otra pestaña</a></p>`
-        : "";
+      if (!d.open) caja.innerHTML = "";
+      else if (tipo === "video") video(caja, titulo, archivo, partes);
+      else if (tipo === "audio") caja.innerHTML = `<audio controls preload="metadata" src="${archivo}"></audio>`;
+      else documento(caja, titulo, tipo, archivo);
     });
     lista.append(d);
   }
