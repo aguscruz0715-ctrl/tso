@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Recuperación TSO – Unidades 2 y 3</title>
 <style>
-:root{--bg:#f5f7fa;--card:#fff;--tx:#1d2733;--mut:#5a6878;--bd:#d7dee7;--ac:#1f5fbf;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#12171e;--card:#1b232d;--tx:#e9eef4;--mut:#a3b0be;--bd:#313d4b;--ac:#7fb0ff;--on:#10161d}}
+:root{--bg:#f5f7fa;--card:#fff;--tx:#1d2733;--mut:#5a6878;--bd:#d7dee7;--ac:#1f5fbf}
+@media(prefers-color-scheme:dark){:root{--bg:#12171e;--card:#1b232d;--tx:#e9eef4;--mut:#a3b0be;--bd:#313d4b;--ac:#7fb0ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
 main{max-width:900px;margin:0 auto;padding:28px 16px 60px}
@@ -16,14 +16,13 @@ h2{font-size:1.25rem;margin:38px 0 12px}
 p{margin:0;color:var(--mut)}
 details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;overflow:hidden}
 summary{cursor:pointer;padding:15px 16px;font-weight:600}
-summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
 summary span{display:block;font-weight:400;font-size:.9rem;color:var(--mut)}
 video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 audio{display:block;width:calc(100% - 32px);margin:0 16px 16px}
 iframe{display:block;width:100%;height:80vh;border:0;background:#fff}
 .fila{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
-.fila a,.fila button{font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.2;padding:10px 14px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ac);text-decoration:none;cursor:pointer}
-.fila button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.fila a{font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.2;padding:10px 14px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ac);text-decoration:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -34,7 +33,7 @@ iframe{display:block;width:100%;height:80vh;border:0;background:#fff}
 <noscript><p>Activa JavaScript para ver los archivos.</p></noscript>
 </main>
 <script>
-// Video: [título, "video", nombre base, número de partes]. Los demás: [título, tipo, archivo].
+// [título, tipo, archivo]
 const secciones = [
   ["Examen", [
     ["Audio del examen, Unidades 2 y 3", "audio", "archivos/Examen_TSO_JAC.m4a"]
@@ -42,68 +41,71 @@ const secciones = [
   ["Unidad 2: Windows Server", [
     ["Investigación de la Unidad 2", "word", "archivos/Investigacion_U2_TSO_JAC.docx"],
     ["Resumen de la Unidad 2", "powerpoint", "archivos/Resumen_U2_TSO_JAC.pptx"],
-    ["Instalación de Windows Server", "video", "video1_windows_server/u2_windows_server", 4],
-    ["Active Directory, parte 1", "video", "video2_active_directory_1/u2_active_directory_1", 4],
-    ["Active Directory, parte 2", "video", "video3_active_directory_2/u2_active_directory_2", 4],
-    ["Directivas de grupo", "video", "video4_directivas/u2_directivas", 3]
+    ["Instalación de Windows Server", "video", "videos/U2_Instalacion_Windows_Server.mp4"],
+    ["Active Directory, parte 1", "video", "videos/U2_Active_Directory_1.mp4"],
+    ["Active Directory, parte 2", "video", "videos/U2_Active_Directory_2.mp4"],
+    ["Directivas de grupo", "video", "videos/U2_Directivas_de_Grupo.mp4"]
   ]],
   ["Unidad 3: Software libre", [
     ["Investigación de la Unidad 3", "word", "archivos/Investigacion_U3_TSO_JAC.docx"],
-    ["Instalación de MX Linux", "video", "video5_mx_linux/u3_mx_linux", 3],
-    ["Instalación de XAMPP", "video", "video6_xampp/u3_xampp", 2],
-    ["Página web en el servidor", "video", "video7_pagina_web/u3_pagina_web", 1]
+    ["Instalación de MX Linux", "video", "videos/U3_Instalacion_MX_Linux.mp4"],
+    ["Instalación de XAMPP", "video", "videos/U3_Instalacion_XAMPP.mp4"],
+    ["Página web en el servidor", "video", "videos/U3_Pagina_Web.mp4"]
   ]]
 ];
 const nombres = {audio: "Audio", video: "Video", word: "Documento de Word", powerpoint: "Presentación de PowerPoint"};
-const enCelular = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-
-function documento(caja, titulo, tipo, archivo) {
-  const url = new URL(archivo, location.href).href;
-  const app = tipo === "word" ? "Word" : "PowerPoint";
-  const visor = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(url);
-  const abrir = enCelular ? "" : `<a href="ms-${tipo}:ofv|u|${url}">Abrir en ${app}</a>`;
-  caja.innerHTML = `<div class="fila">${abrir}<a href="${url}" download>Descargar archivo de ${app}</a></div>
-    <iframe src="${visor}" title="${titulo}" allowfullscreen></iframe>`;
-}
-
-function video(caja, titulo, base, partes) {
-  caja.innerHTML = `<video controls playsinline preload="metadata" aria-label="${titulo}"></video><div class="fila"></div>`;
-  const v = caja.querySelector("video"), fila = caja.querySelector(".fila");
-  let actual = 1;
-  const poner = (n, seguir) => {
-    actual = n;
-    v.src = base + "_" + n + ".mp4";
-    [...fila.children].forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === n));
-    if (seguir) v.play().catch(() => {});
-  };
-  if (partes === 1) fila.remove();
-  else for (let n = 1; n <= partes; n++) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = "Parte " + n;
-    b.onclick = () => poner(n, true);
-    fila.append(b);
+// Word y PowerPoint: se baja primero el archivo y luego se guarda, para que el
+// navegador no lo abra en línea ni Office lo trate como archivo de un servidor.
+async function descargar(e, archivo) {
+  e.preventDefault();
+  const a = e.currentTarget, texto = a.textContent;
+  a.textContent = "Descargando…";
+  try {
+    const r = await fetch(archivo);
+    if (!r.ok) throw new Error(r.status);
+    const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "application/octet-stream"}));
+    const b = document.createElement("a");
+    b.href = url;
+    b.download = archivo.split("/").pop();
+    document.body.append(b);
+    b.click();
+    b.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch {
+    location.href = archivo;
   }
-  // Al terminar una parte sigue sola la siguiente.
-  v.addEventListener("ended", () => { if (actual < partes) poner(actual + 1, true); });
-  poner(1, false);
+  a.textContent = texto;
 }
 
+function boton(archivo, texto) {
+  return `<div class="fila"><a href="${archivo}" download>${texto}</a></div>`;
+}
+
+function contenido(caja, titulo, tipo, archivo) {
+  if (tipo === "video") {
+    caja.innerHTML = `<video controls playsinline preload="metadata" src="${archivo}" aria-label="${titulo}"></video>` + boton(archivo, "Descargar video completo");
+  } else if (tipo === "audio") {
+    caja.innerHTML = `<audio controls preload="metadata" src="${archivo}"></audio>` + boton(archivo, "Descargar audio");
+  } else {
+    const visor = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(new URL(archivo, location.href).href);
+    caja.innerHTML = boton(archivo, "Descargar archivo de " + (tipo === "word" ? "Word" : "PowerPoint")) +
+      `<iframe src="${visor}" title="${titulo}" allowfullscreen></iframe>`;
+    caja.querySelector("a").onclick = e => descargar(e, archivo);
+  }
+}
 const lista = document.getElementById("lista");
 for (const [nombre, archivos] of secciones) {
   const h = document.createElement("h2");
   h.textContent = nombre;
   lista.append(h);
-  for (const [titulo, tipo, archivo, partes] of archivos) {
+  for (const [titulo, tipo, archivo] of archivos) {
     const d = document.createElement("details");
     d.innerHTML = `<summary>${titulo}<span>${nombres[tipo]}</span></summary><div></div>`;
     const caja = d.lastElementChild;
     // Se carga al abrir y se quita al cerrar, para que no siga sonando.
     d.addEventListener("toggle", () => {
-      if (!d.open) caja.innerHTML = "";
-      else if (tipo === "video") video(caja, titulo, archivo, partes);
-      else if (tipo === "audio") caja.innerHTML = `<audio controls preload="metadata" src="${archivo}"></audio>`;
-      else documento(caja, titulo, tipo, archivo);
+      if (d.open) contenido(caja, titulo, tipo, archivo);
+      else caja.innerHTML = "";
     });
     lista.append(d);
   }
